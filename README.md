@@ -468,3 +468,13 @@ Created by **Adam Blansett**
 
 - **Website:** [https://adamblansett.com](https://adamblansett.com)
 - **GitHub:** [https://github.com/adamblansett](https://github.com/adamblansett)
+
+---
+
+## Production Deployment & Custom Engineering
+
+Stuck with an AI-built MVP (Lovable, Cursor, Bolt, Replit, or v0) that breaks under real traffic, auth, or multi-tenant RLS checks?
+
+- **Architecture Case Study:** [https://adamblansett.com/portfolio/ai-app-production-auditor/](https://adamblansett.com/portfolio/ai-app-production-auditor/)
+- **App Rescue & Calculators:** [AI-Built App Rescue Hub](https://adamblansett.com/rescue/) · [App Rescue Scope & Risk Estimator](https://adamblansett.com/tools/app-rescue-estimator/) · [Production-Readiness Grader](https://adamblansett.com/tools/production-readiness-grader/)
+- **Next Steps:** [Book a free 30-minute call](https://adamblansett.com/book/) or start with a fixed-scope [48-Hour Codebase Audit ($2,500)](https://adamblansett.com/audit/).
