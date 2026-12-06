@@ -6,6 +6,8 @@ AI coding assistants make prototyping and rapid development faster than ever. Ho
 
 **AI App Production Auditor** is an open-source, offline TypeScript command-line tool that inspects web applications for common configuration oversights, missing quality controls, exposed secrets, and deployment failure patterns—particularly in applications generated or accelerated by AI tools.
 
+> **Looking for a zero-dependency MCP server + fast Supabase RLS / Stripe webhook scanner?** Check out companion tool [`vibe-audit`](https://github.com/adamblansett/vibe-audit) (`npx github:adamblansett/vibe-audit`). Use `vibe-audit` inside Claude Code/Cursor over MCP or for `< 2s` RLS/payment scans, and use `ai-app-production-auditor` for deeper TypeScript AST & Docker/env cross-file analysis.
+
 The auditor runs **100% locally and offline**. It requires **no LLM APIs, no paid subscriptions, no cloud services, and no external network access**. It prioritizes reliable, evidence-backed diagnostics over speculation.
 
 ---
