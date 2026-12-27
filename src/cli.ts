@@ -48,6 +48,34 @@ export async function runCli(argv = process.argv): Promise<number> {
     return ExitCode.INVALID_CONFIG_OR_USAGE;
   }
 
+  // Validate --packs option if provided
+  const allowedPacks = [
+    'all',
+    'core',
+    'diagnostic',
+    'frontend',
+    'backend',
+    'security',
+    'caching',
+    'env',
+    'contract',
+  ] as const;
+  let cliPacks: (typeof allowedPacks)[number][] | undefined;
+  if (opts.packs) {
+    const parsed = String(opts.packs)
+      .split(',')
+      .map((s) => s.trim().toLowerCase())
+      .filter(Boolean);
+    const invalid = parsed.filter((p) => !(allowedPacks as readonly string[]).includes(p));
+    if (parsed.length === 0 || invalid.length > 0) {
+      process.stderr.write(
+        `Error: Invalid pack(s) "${invalid.join(', ') || opts.packs}". Supported packs: ${allowedPacks.join(', ')}.\n`,
+      );
+      return ExitCode.INVALID_CONFIG_OR_USAGE;
+    }
+    cliPacks = parsed as (typeof allowedPacks)[number][];
+  }
+
   // Load configuration
   let configLoadResult;
   try {
@@ -70,7 +98,7 @@ export async function runCli(argv = process.argv): Promise<number> {
   // Run audit engine
   let report;
   try {
-    report = await runAudit(targetDir, { config, fix: opts.fix ?? false });
+    report = await runAudit(targetDir, { config, packs: cliPacks, fix: opts.fix ?? false });
   } catch (err) {
     process.stderr.write(
       `Operational Error: ${err instanceof Error ? err.message : String(err)}\n`,

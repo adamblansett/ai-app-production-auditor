@@ -3,7 +3,12 @@ export { detectProject } from './discovery/project-detector.js';
 export type { ProjectInfo } from './discovery/types.js';
 
 export { loadConfig, DEFAULT_CONFIG, type ConfigLoadResult } from './config/loader.js';
-export { AuditorConfigSchema, type AuditorConfig, type RuleConfig } from './config/schema.js';
+export {
+  AuditorConfigSchema,
+  RulePackSelectionSchema,
+  type AuditorConfig,
+  type RuleConfig,
+} from './config/schema.js';
 
 export {
   FindingSchema,
@@ -26,7 +31,11 @@ export {
 
 export type { Rule, RuleContext, RuleResult, CheckStatus } from './models/rule.js';
 export { defineRule } from './models/rule.js';
-export { createDefaultRules } from './rules/rule-registry.js';
+export {
+  createDefaultRules,
+  createCoreRules,
+  type RulePackSelection,
+} from './rules/rule-registry.js';
 export * from './rules/index.js';
 
 export {

@@ -4,7 +4,7 @@ import { DEFAULT_CONFIG } from '../config/loader.js';
 import { validateDirectory } from '../fs/path-utils.js';
 import { collectFiles } from '../fs/file-collector.js';
 import { detectProject } from '../discovery/project-detector.js';
-import { createDefaultRules } from '../rules/rule-registry.js';
+import { createDefaultRules, type RulePackSelection } from '../rules/rule-registry.js';
 import type { RuleContext, CheckStatus } from '../models/rule.js';
 import { AuditReportSchema, type AuditReport, type ScanSummary } from '../models/report.js';
 import type { Finding, Severity } from '../models/finding.js';
@@ -15,6 +15,7 @@ import { applyRemediations, type FixResult } from './fixer.js';
 export interface AuditOptions {
   config?: AuditorConfig;
   rules?: ReturnType<typeof createDefaultRules>;
+  packs?: readonly RulePackSelection[];
   fix?: boolean;
 }
 
@@ -59,7 +60,8 @@ export async function runAudit(
     analyzer,
   };
 
-  const rules = options.rules ?? createDefaultRules();
+  const selectedPacks = options.packs ?? config.packs;
+  const rules = options.rules ?? createDefaultRules(selectedPacks);
   const allFindings: Finding[] = [];
   const checks: CheckStatus[] = [];
 
@@ -255,7 +257,7 @@ export async function runAudit(
     schemaVersion: '1.0.0',
     tool: {
       name: 'ai-app-production-auditor',
-      version: '0.1.0',
+      version: '0.2.0',
       author: 'Adam Blansett',
       homepage: 'https://adamblansett.com',
     },
