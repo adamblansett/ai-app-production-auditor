@@ -7,6 +7,7 @@ export interface CliOptions {
   force?: boolean;
   severity?: 'critical' | 'high' | 'medium' | 'low' | 'info' | 'none';
   config?: string;
+  packs?: string;
   verbose?: boolean;
   color: boolean;
   fix?: boolean;
@@ -20,7 +21,7 @@ export function createCliCommand(): Command {
     .description(
       'Static production-readiness auditor for web applications built with AI coding assistants.',
     )
-    .version('0.1.0', '-V, --version', 'Output the version number')
+    .version('0.2.0', '-V, --version', 'Output the version number')
     .argument('[target-dir]', 'Path to the project directory to audit', '.')
     .option(
       '-f, --format <format>',
@@ -34,6 +35,10 @@ export function createCliCommand(): Command {
       'Minimum finding severity to cause a failure exit code (critical, high, medium, low, info, none)',
     )
     .option('-c, --config <file>', 'Path to custom auditor configuration file')
+    .option(
+      '-p, --packs <packs>',
+      'Comma-separated rule packs to run: all, core, diagnostic, frontend, backend, security, caching, env, contract',
+    )
     .option(
       '--fix',
       'Automatically remediate safe, mechanical findings (.env.example, .gitignore, package.json)',

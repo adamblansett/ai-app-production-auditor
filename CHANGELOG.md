@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-12-27
+
+### Added
+
+- **Diagnostic Rule Packs (`frontend-backend-diagnostic` integration):** Wired all 6 full-stack diagnostic rule packs directly into `ProdAudit 48h` (`createDefaultRules()`):
+  - `frontend` (`FBD-FE`): `FE-URL-001` duplicate API path slashes, `FE-ERR-001` silent Promise error swallowing, `FE-HDR-001` missing JSON `Content-Type`, `FE-ABRT-001` uncancelled `useEffect` fetches.
+  - `backend` (`FBD-BE`): `BE-CORS-001` wildcard CORS with `credentials: true`, `BE-ERR-001` HTTP `200` error payloads, `BE-HLTH-001` missing `/health` readiness endpoint.
+  - `security` (`FBD-SEC`): `SEC-STORE-001` tokens in Web Storage, `SEC-INJ-001` template-literal SQL interpolation, `SEC-REDIR-001` unvalidated redirects, `SEC-LEAK-001` leaked stack traces, `SEC-CSRF-001` missing CSRF defenses on cookie-auth mutations.
+  - `caching` (`FBD-CACHE`): `NET-CACHE-001` cacheable `Cache-Control` headers on mutation routes.
+  - `env` (`FBD-ENV`): `ENV-SEC-001` server secrets under client-exposed `NEXT_PUBLIC_`/`VITE_`/`REACT_APP_` prefixes, `ENV-URL-001` frontend/backend local port mismatches.
+  - `contract` (`FBD-CON`): `CON-RSP-001` snake_case vs camelCase response contract drift.
+- **Pack Filtering:** Added `--packs <packs>` CLI flag (`all`, `core`, `diagnostic`, or individual pack names), `packs` config schema support, `createCoreRules()`, `createDiagnosticPackRules()`, and `DIAGNOSTIC_RULE_PACKS` metadata export.
+
 ## [0.1.0] - 2026-10-09
 
 ### Added
