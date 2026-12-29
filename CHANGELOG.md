@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-12-29
+
+### Added
+
+- **Stdio MCP Server (`--mcp`):** Added zero-dependency newline-delimited JSON-RPC 2.0 MCP server exposing `audit_project`, `detect_project`, `list_audit_rules`, and `preview_remediations` across core rules and all 6 `frontend-backend-diagnostic` rule packs.
+- **Official MCP Registry & Smithery Packaging:** Added `server.json` (`io.github.adamblansett/ai-app-production-auditor`), `smithery.yaml`, `"mcpName"` in `package.json`, and `.github/workflows/publish-mcp-registry.yml`.
+
 ## [0.2.0] - 2026-12-27
 
 ### Added

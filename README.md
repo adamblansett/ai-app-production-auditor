@@ -14,12 +14,23 @@ The auditor runs **100% locally and offline**. It requires **no LLM APIs, no pai
 
 ## Current Status
 
-- **Version:** `0.1.0`
-- **Release Stage:** Initial Production Release
+- **Version:** `0.3.0`
+- **Release Stage:** Production Release (CLI + stdio MCP Server)
 - **Environment:** Node.js `>= 20.0.0` (LTS)
 - **Supported Languages:** TypeScript and JavaScript web applications
 
-All diagnostic rules, file safeguards, configuration loaders, exit codes, and report formats documented below are **implemented and verified** with automated unit and integration test suites.
+All diagnostic rules, file safeguards, configuration loaders, exit codes, stdio MCP server tools, and report formats documented below are **implemented and verified** with automated unit and integration test suites.
+
+### Stdio MCP Server (`--mcp`)
+
+Run `ai-app-production-auditor --mcp` (or `npm run mcp`) to expose 4 JSON-RPC 2.0 tools over stdio to Claude Desktop, Cursor, Windsurf, or Antigravity:
+
+- `audit_project` — run core + all 6 `frontend-backend-diagnostic` rule packs (`json`, `markdown`, or `sarif`)
+- `detect_project` — inspect frameworks, package manager, monorepo layout, and CI/test setup
+- `list_audit_rules` — list core rules and diagnostic pack metadata
+- `preview_remediations` — dry-run preview of deterministic auto-remediations
+
+Official MCP Registry ID: `io.github.adamblansett/ai-app-production-auditor` (`server.json` & `smithery.yaml` included).
 
 ---
 

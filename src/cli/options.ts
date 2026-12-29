@@ -11,6 +11,7 @@ export interface CliOptions {
   verbose?: boolean;
   color: boolean;
   fix?: boolean;
+  mcp?: boolean;
 }
 
 export function createCliCommand(): Command {
@@ -21,7 +22,7 @@ export function createCliCommand(): Command {
     .description(
       'Static production-readiness auditor for web applications built with AI coding assistants.',
     )
-    .version('0.2.0', '-V, --version', 'Output the version number')
+    .version('0.3.0', '-V, --version', 'Output the version number')
     .argument('[target-dir]', 'Path to the project directory to audit', '.')
     .option(
       '-f, --format <format>',
@@ -44,6 +45,7 @@ export function createCliCommand(): Command {
       'Automatically remediate safe, mechanical findings (.env.example, .gitignore, package.json)',
       false,
     )
+    .option('--mcp', 'Run as a stdio Model Context Protocol (MCP) server', false)
     .option('-v, --verbose', 'Output detailed diagnostic and check information', false)
     .option('--no-color', 'Disable colored terminal output');
 

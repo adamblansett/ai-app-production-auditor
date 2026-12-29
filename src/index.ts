@@ -58,3 +58,12 @@ export { redactSecret, redactEvidence, maskSensitiveValue } from './utils/redact
 export { collectFiles, type CollectedFile, type SkippedFile } from './fs/file-collector.js';
 export { validateDirectory, isPathInside, normalizePath } from './fs/path-utils.js';
 export * from './analysis/index.js';
+export {
+  startMcpServer,
+  handleMcpRequest,
+  MCP_TOOLS,
+  MCP_SERVER_INFO,
+  MCP_PROTOCOL_VERSION,
+  type JsonRpcRequest,
+  type JsonRpcResponse,
+} from './mcp/server.js';
