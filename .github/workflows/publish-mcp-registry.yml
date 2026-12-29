@@ -1,0 +1,66 @@
+name: Publish to Official MCP Registry
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish-mcp-registry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify server.json matches package.json and schema limits
+        id: meta
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
+            const srv = JSON.parse(fs.readFileSync("server.json", "utf8"));
+            if (srv.version !== pkg.version) throw new Error("version mismatch");
+            if (srv.name !== pkg.mcpName) throw new Error("mcpName mismatch");
+            if (!srv.description || srv.description.length > 100) {
+              throw new Error(`description must be <= 100 chars (got ${srv.description ? srv.description.length : 0})`);
+            }
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `pkg_name=${pkg.name}\npkg_version=${pkg.version}\nsrv_name=${srv.name}\nsrv_version=${srv.version}\n`);
+          '
+      - name: Check registry availability
+        id: registry_check
+        env:
+          SRV_NAME: ${{ steps.meta.outputs.srv_name }}
+          SRV_VERSION: ${{ steps.meta.outputs.srv_version }}
+        run: |
+          ENC=$(node -e "process.stdout.write(encodeURIComponent(process.env.SRV_NAME))")
+          CODE=$(curl -s -o /dev/null -w "%{http_code}" "https://registry.modelcontextprotocol.io/v0.1/servers/${ENC}/versions/${SRV_VERSION}" || true)
+          if [ "$CODE" = "200" ]; then echo "already_published=true" >> "$GITHUB_OUTPUT"; else echo "already_published=false" >> "$GITHUB_OUTPUT"; fi
+      - name: Check npm package availability
+        id: npm_check
+        if: steps.registry_check.outputs.already_published != 'true'
+        env:
+          PKG_NAME: ${{ steps.meta.outputs.pkg_name }}
+          PKG_VERSION: ${{ steps.meta.outputs.pkg_version }}
+        run: |
+          FOUND=$(npm view "${PKG_NAME}@${PKG_VERSION}" version --registry=https://registry.npmjs.org 2>/dev/null || true)
+          if [ "$FOUND" = "$PKG_VERSION" ]; then
+            echo "npm_available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "npm_available=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::${PKG_NAME}@${PKG_VERSION} is not yet available on npm; skipping Official MCP Registry publish until npm publish completes."
+          fi
+      - name: Install mcp-publisher & publish
+        if: steps.registry_check.outputs.already_published != 'true' && steps.npm_check.outputs.npm_available == 'true'
+        run: |
+          mkdir -p "$HOME/.local/bin"
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.23/mcp-publisher_linux_amd64.tar.gz" -o /tmp/mcp-publisher.tar.gz
+          tar -xzf /tmp/mcp-publisher.tar.gz -C "$HOME/.local/bin" mcp-publisher
+          chmod +x "$HOME/.local/bin/mcp-publisher"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          mcp-publisher login github-oidc
+          mcp-publisher publish

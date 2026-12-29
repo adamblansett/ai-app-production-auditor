@@ -1,0 +1,10 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties: {}
+  commandFunction: |
+    () => ({
+      command: "npx",
+      args: ["-y", "@adamblansett/ai-app-production-auditor@0.3.0", "--mcp"]
+    })

@@ -9,6 +9,7 @@ import { formatSarifReport } from './reporters/sarif-reporter.js';
 import { writeReportToFile } from './reporters/writer.js';
 import { determineExitCode, ExitCode, type FailureThreshold } from './cli/exit-codes.js';
 import { setColorsEnabled } from './utils/text.js';
+import { startMcpServer } from './mcp/server.js';
 
 export async function runCli(argv = process.argv): Promise<number> {
   const program = createCliCommand();
@@ -23,6 +24,10 @@ export async function runCli(argv = process.argv): Promise<number> {
   }
 
   const opts = program.opts();
+  if (opts.mcp) {
+    return startMcpServer();
+  }
+
   const [targetDir = '.'] = program.args;
 
   // Handle color disabling
