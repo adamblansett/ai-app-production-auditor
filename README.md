@@ -10,6 +10,9 @@ AI coding assistants make prototyping and rapid development faster than ever. Ho
 
 The auditor runs **100% locally and offline**. It requires **no LLM APIs, no paid subscriptions, no cloud services, and no external network access**. It prioritizes reliable, evidence-backed diagnostics over speculation.
 
+> **Important Audit Tool Disclaimer (Not a Security or Compliance Certification):**
+> `ai-app-production-auditor` is an automated static-analysis aid provided **"as is"**, without warranty of any kind, under the MIT License. Findings **do not guarantee complete vulnerability detection, regulatory compliance, or production readiness**; validate all findings and remediations with qualified engineers before deploying to production.
+
 ---
 
 ## Current Status
